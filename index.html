@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molde.me - Desafio de Medidas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Controle de Medidas</h1>
+        </div>
+
+        
+        <form id="measure-form">
+            <div class="form-group">
+                <label for="name">Nome da Medida:</label>
+                <input type="text" id="name" placeholder="Ex: Cintura" required>
+            </div>
+            <div class="form-group">
+                <label for="value">Valor:</label>
+                <input type="number" id="value" placeholder="Ex: 75" required>
+            </div>
+            <div class="form-group">
+                <label for="unit">Unidade:</label>
+                <select id="unit">
+                    <option value="cm">cm</option>
+                    <option value="mm">mm</option>
+                    <option value="pol">pol</option>
+                </select>
+            </div>
+            <button type="submit" class="add-btn">Adicionar Medida</button>
+        </form>
+
+        <table id="measures-table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Valor</th>
+                    <th>Unidade</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+
+        <div id="cookie-popup" class="cookie-popup">
+        <div class="cookie-content">
+            <p>
+                Nós utilizamos cookies para melhorar sua experiência. Ao continuar a navegação, você concorda com a nossa <a href="#">Política de Cookies</a>.
+            </p>
+            <button id="accept-cookies-btn" class="cookie-btn">Aceitar</button>
+        </div>
+    </div>
+
+    <script src="models/medida.js"></script>
+    <script src="views/medida_view.js"></script>
+    <script src="controllers/medida_controller.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

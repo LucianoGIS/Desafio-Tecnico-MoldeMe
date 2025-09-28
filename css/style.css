@@ -1,0 +1,185 @@
+:root {
+    --bg-color: #f4f4f9;
+    --container-bg-color: #fff;
+    --text-color: #333;
+    --header-color: #4a148c;
+    --table-header-bg: #f2e7ff;
+    --border-color: #ddd;
+    --input-border-color: #ccc;
+    --shadow-color: rgba(214, 16, 16, 0.1);
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #4a148c;
+}
+
+#measure-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 150px;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.add-btn {
+    padding: 10px 20px;
+    background-color: #6a1b9a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    height: 40px;
+}
+
+.add-btn:hover {
+    background-color: #4a148c;
+}
+
+#measures-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#measures-table th,
+#measures-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+#measures-table th {
+    background-color: #f2e7ff;
+    color: #4a148c;
+}
+
+.remove-btn {
+    padding: 5px 10px;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background-color: #c62828;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    #measure-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* Popup de Cookies */
+.cookie-popup {
+    position: fixed;
+    bottom: -100%; /* Começa escondido fora da tela */
+    left: 0;
+    width: 100%;
+    background-color: var(--container-bg-color);
+    box-shadow: 0 -2px 10px var(--shadow-color);
+    padding: 15px 0;
+    z-index: 1000;
+    transition: bottom 0.5s ease-in-out;
+}
+
+/* Popup com animação */
+.cookie-popup.show {
+    bottom: 0;
+}
+
+.cookie-content {
+    max-width: 800px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.cookie-content p {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.cookie-content a {
+    color: var(--header-color);
+    text-decoration: none;
+}
+
+.cookie-content a:hover {
+    text-decoration: underline;
+}
+
+.cookie-btn {
+    padding: 10px 25px;
+    background-color: #6a1b9a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap; /* Evita que o texto quebre linha */
+}
+
+.cookie-btn:hover {
+    background-color: #4a148c;
+}
+
+/* Responsividade para o popup */
+@media (max-width: 600px) {
+    .cookie-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
