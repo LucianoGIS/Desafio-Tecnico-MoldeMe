@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,32 +10,31 @@
 <body>
 
     <div class="container">
-        <div class="header">
+        <div class="cabecalho">
             <h1>Controle de Medidas</h1>
         </div>
-
         
-        <form id="measure-form">
-            <div class="form-group">
-                <label for="name">Nome da Medida:</label>
-                <input type="text" id="name" placeholder="Ex: Cintura" required>
+        <form id="formulario-medidas">
+            <div class="grupo-formulario">
+                <label for="nome">Nome da Medida:</label>
+                <input type="text" id="nome" placeholder="Ex: Cintura" required>
             </div>
-            <div class="form-group">
-                <label for="value">Valor:</label>
-                <input type="number" id="value" placeholder="Ex: 75" required>
+            <div class="grupo-formulario">
+                <label for="valor">Valor:</label>
+                <input type="number" id="valor" placeholder="Ex: 75" required>
             </div>
-            <div class="form-group">
-                <label for="unit">Unidade:</label>
-                <select id="unit">
+            <div class="grupo-formulario">
+                <label for="unidade">Unidade:</label>
+                <select id="unidade">
                     <option value="cm">cm</option>
                     <option value="mm">mm</option>
                     <option value="pol">pol</option>
                 </select>
             </div>
-            <button type="submit" class="add-btn">Adicionar Medida</button>
+            <button type="submit" class="botao-adicionar">Adicionar Medida</button>
         </form>
 
-        <table id="measures-table">
+        <table id="tabela-medidas">
             <thead>
                 <tr>
                     <th>Nome</th>
@@ -47,12 +47,12 @@
                 </tbody>
         </table>
 
-        <div id="cookie-popup" class="cookie-popup">
-        <div class="cookie-content">
+        <div id="popup-cookie" class="popup-cookie">
+        <div class="conteudo-cookie">
             <p>
                 Nós utilizamos cookies para melhorar sua experiência. Ao continuar a navegação, você concorda com a nossa <a href="#">Política de Cookies</a>.
             </p>
-            <button id="accept-cookies-btn" class="cookie-btn">Aceitar</button>
+            <button id="botao-aceitar-cookies" class="botao-cookie">Aceitar</button>
         </div>
     </div>
 
@@ -60,6 +60,7 @@
     <script src="views/medida_view.js"></script>
     <script src="controllers/medida_controller.js"></script>
     <script src="app.js"></script>
+    <script src="js/consentimento_cookie.js"></script>
 
 </body>
 </html>

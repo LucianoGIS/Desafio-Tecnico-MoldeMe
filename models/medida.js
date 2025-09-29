@@ -1,8 +1,8 @@
-class Measure {
-    constructor(name, value, unit) {
+class Medida {
+    constructor(nome, valor, unidade) {
         this.id = Date.now();
-        this.name = name;
-        this.value = value;
-        this.unit = unit;
+        this.nome = nome;
+        this.valor = valor;
+        this.unidade = unidade;
     }
 }

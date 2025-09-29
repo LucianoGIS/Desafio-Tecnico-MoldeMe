@@ -1,12 +1,12 @@
 :root {
-    --bg-color: #f4f4f9;
-    --container-bg-color: #fff;
-    --text-color: #333;
-    --header-color: #4a148c;
-    --table-header-bg: #f2e7ff;
-    --border-color: #ddd;
-    --input-border-color: #ccc;
-    --shadow-color: rgba(214, 16, 16, 0.1);
+    --cor-fundo: #f4f4f9;
+    --cor-container: #fff;
+    --cor-texto: #333;
+    --cor-cabecalho: #4a148c;
+    --cor-cabecalho-tabela: #f2e7ff;
+    --cor-borda: #ddd;
+    --cor-borda-input: #ccc;
+    --cor-sombra: rgba(214, 16, 16, 0.1);
 }
 body {
     font-family: Arial, sans-serif;
@@ -30,7 +30,7 @@ h1 {
     color: #4a148c;
 }
 
-#measure-form {
+#formulario-medidas {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -38,7 +38,7 @@ h1 {
     align-items: flex-end;
 }
 
-.form-group {
+.grupo-formulario {
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -60,7 +60,7 @@ select {
     box-sizing: border-box;
 }
 
-.add-btn {
+.botao-adicionar {
     padding: 10px 20px;
     background-color: #6a1b9a;
     color: white;
@@ -71,29 +71,29 @@ select {
     height: 40px;
 }
 
-.add-btn:hover {
+.botao-adicionar:hover {
     background-color: #4a148c;
 }
 
-#measures-table {
+#tabela-medidas {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
 
-#measures-table th,
-#measures-table td {
+#tabela-medidas th,
+#tabela-medidas td {
     border: 1px solid #ddd;
     padding: 12px;
     text-align: left;
 }
 
-#measures-table th {
+#tabela-medidas th {
     background-color: #f2e7ff;
     color: #4a148c;
 }
 
-.remove-btn {
+.botao-remover {
     padding: 5px 10px;
     background-color: #d32f2f;
     color: white;
@@ -102,42 +102,41 @@ select {
     cursor: pointer;
 }
 
-.remove-btn:hover {
+.botao-remover:hover {
     background-color: #c62828;
 }
 
-/* Responsividade */
 @media (max-width: 600px) {
-    #measure-form {
+    #formulario-medidas {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .add-btn {
+    .botao-adicionar {
         width: 100%;
         margin-top: 10px;
     }
 }
 
 /* Popup de Cookies */
-.cookie-popup {
+.popup-cookie {
     position: fixed;
-    bottom: -100%; /* Começa escondido fora da tela */
+    bottom: -100%;
     left: 0;
     width: 100%;
-    background-color: var(--container-bg-color);
-    box-shadow: 0 -2px 10px var(--shadow-color);
+    background-color: var(--cor-container);
+    box-shadow: 0 -2px 10px var(--cor-sombra);
     padding: 15px 0;
     z-index: 1000;
     transition: bottom 0.5s ease-in-out;
 }
 
 /* Popup com animação */
-.cookie-popup.show {
+.popup-cookie.mostrar {
     bottom: 0;
 }
 
-.cookie-content {
+.conteudo-cookie {
     max-width: 800px;
     margin: auto;
     display: flex;
@@ -147,38 +146,38 @@ select {
     gap: 20px;
 }
 
-.cookie-content p {
+.conteudo-cookie p {
     margin: 0;
-    color: var(--text-color);
+    color: var(--cor-texto);
     font-size: 14px;
 }
 
-.cookie-content a {
-    color: var(--header-color);
+.conteudo-cookie a {
+    color: var(--cor-cabecalho);
     text-decoration: none;
 }
 
-.cookie-content a:hover {
+.conteudo-cookie a:hover {
     text-decoration: underline;
 }
 
-.cookie-btn {
+.botao-cookie {
     padding: 10px 25px;
     background-color: #6a1b9a;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    white-space: nowrap; /* Evita que o texto quebre linha */
+    white-space: nowrap;
 }
 
-.cookie-btn:hover {
+.botao-cookie:hover {
     background-color: #4a148c;
 }
 
 /* Responsividade para o popup */
 @media (max-width: 600px) {
-    .cookie-content {
+    .conteudo-cookie {
         flex-direction: column;
         text-align: center;
     }

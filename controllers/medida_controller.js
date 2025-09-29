@@ -1,27 +1,27 @@
-class MeasureController {
+class ControladorMedidas {
     constructor() {
-        this.measures = []; // O estado da nossa aplicação (Model)
-        this.view = new MeasureView();
+        this.medidas = [];
+        this.visualizacao = new VisualizacaoMedidas();
 
-        this.view.bindAddMeasure(this.handleAddMeasure.bind(this));
-        this.view.bindRemoveMeasure(this.handleRemoveMeasure.bind(this));
+        this.visualizacao.vincularAdicionarMedida(this.manipularAdicionarMedida.bind(this));
+        this.visualizacao.vincularRemoverMedida(this.manipularRemoverMedida.bind(this));
 
-        this.updateView();
+        this.atualizarVisualizacao();
     }
 
-    handleAddMeasure(data) {
-        const newMeasure = new Measure(data.name, data.value, data.unit);
-        this.measures.push(newMeasure);
-        this.updateView();
-        this.view.resetForm();
+    manipularAdicionarMedida(dados) {
+        const novaMedida = new Medida(dados.nome, dados.valor, dados.unidade);
+        this.medidas.push(novaMedida);
+        this.atualizarVisualizacao();
+        this.visualizacao.resetarFormulario();
     }
 
-    handleRemoveMeasure(id) {
-        this.measures = this.measures.filter(measure => measure.id !== id);
-        this.updateView();
+    manipularRemoverMedida(id) {
+        this.medidas = this.medidas.filter(medida => medida.id !== id);
+        this.atualizarVisualizacao();
     }
 
-    updateView() {
-        this.view.renderMeasures(this.measures);
+    atualizarVisualizacao() {
+        this.visualizacao.renderizarMedidas(this.medidas);
     }
 }

@@ -1,53 +1,53 @@
-class MeasureView {
+class VisualizacaoMedidas {
     constructor() {
-        this.form = document.getElementById('measure-form');
-        this.nameInput = document.getElementById('name');
-        this.valueInput = document.getElementById('value');
-        this.unitInput = document.getElementById('unit');
-        this.tableBody = document.querySelector('#measures-table tbody');
+        this.formulario = document.getElementById('formulario-medidas');
+        this.inputNome = document.getElementById('nome');
+        this.inputValor = document.getElementById('valor');
+        this.inputUnidade = document.getElementById('unidade');
+        this.corpoTabela = document.querySelector('#tabela-medidas tbody');
     }
 
-    getFormData() {
+    obterDadosFormulario() {
         return {
-            name: this.nameInput.value,
-            value: parseFloat(this.valueInput.value),
-            unit: this.unitInput.value
+            nome: this.inputNome.value,
+            valor: parseFloat(this.inputValor.value),
+            unidade: this.inputUnidade.value
         };
     }
 
-    resetForm() {
-        this.form.reset();
+    resetarFormulario() {
+        this.formulario.reset();
     }
 
-    renderMeasures(measures) {
-        this.tableBody.innerHTML = '';
-        measures.forEach(measure => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${measure.name}</td>
-                <td>${measure.value}</td>
-                <td>${measure.unit}</td>
-                <td><button class="remove-btn" data-id="${measure.id}">Remover</button></td>
+    renderizarMedidas(medidas) {
+        this.corpoTabela.innerHTML = '';
+        medidas.forEach(medida => {
+            const linha = document.createElement('tr');
+            linha.innerHTML = `
+                <td>${medida.nome}</td>
+                <td>${medida.valor}</td>
+                <td>${medida.unidade}</td>
+                <td><button class="botao-remover" data-id="${medida.id}">Remover</button></td>
             `;
-            this.tableBody.appendChild(row);
+            this.corpoTabela.appendChild(linha);
         });
     }
 
-    bindAddMeasure(handler) {
-        this.form.addEventListener('submit', event => {
-            event.preventDefault();
-            const data = this.getFormData();
-            if (data.name && !isNaN(data.value)) {
-                handler(data);
+    vincularAdicionarMedida(manipulador) {
+        this.formulario.addEventListener('submit', evento => {
+            evento.preventDefault();
+            const dados = this.obterDadosFormulario();
+            if (dados.nome && !isNaN(dados.valor)) {
+                manipulador(dados);
             }
         });
     }
 
-    bindRemoveMeasure(handler) {
-        this.tableBody.addEventListener('click', event => {
-            if (event.target.classList.contains('remove-btn')) {
-                const id = parseInt(event.target.getAttribute('data-id'));
-                handler(id);
+    vincularRemoverMedida(manipulador) {
+        this.corpoTabela.addEventListener('click', evento => {
+            if (evento.target.classList.contains('botao-remover')) {
+                const id = parseInt(evento.target.getAttribute('data-id'));
+                manipulador(id);
             }
         });
     }

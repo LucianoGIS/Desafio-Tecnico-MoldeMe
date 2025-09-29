@@ -1,3 +1,3 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const app = new MeasureController();
+    const aplicativo = new ControladorMedidas();
 });
